@@ -1,0 +1,15 @@
+# результати симуляції та синтезу
+build/
+*.vcd
+*.fst
+*.vvp
+*.asc
+*.bin
+
+# службові файли редакторів і САПР
+.vscode/
+.idea/
+*.swp
+*.bak
+Thumbs.db
+.DS_Store
