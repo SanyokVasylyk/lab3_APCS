@@ -32,7 +32,7 @@ docs/   аналіз протоколу, діаграми FSM, верифіка�
 ```bash
 sudo apt install iverilog gtkwave verilator make
 make                      # lint + обидва тестбенчі
-make wave VIEW=tx_frame   # осцилограми: tx_frame, rx_frame, rx_start_zoom,
+make wave VIEW=tx_frame   # осцилограми: tx_frame, tx_bit, rx_frame, rx_start_zoom,
                           # rx_noise, rx_errors, rx_parity, top_echo
 ```
 
