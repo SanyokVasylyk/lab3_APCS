@@ -1,0 +1,20 @@
+[*] Вид для осцилограми rx_errors
+[dumpfile] "build/tb_uart.vcd"
+[timestart] 25080000000
+[size] 1280 300
+[pos] 0 0
+*-26.676317 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_expanded] 0
+[signals_width] 190
+@28
++{rxd} tb_uart.ext_line
+@2022
+^1 sim/waves/uart_state.filter
++{state} tb_uart.dut_rx.state[2:0]
+@28
+tb_uart.rx_valid
+@22
+tb_uart.rx_data[7:0]
+@28
+tb_uart.frame_err
+tb_uart.parity_err

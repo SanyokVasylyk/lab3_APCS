@@ -1,0 +1,26 @@
+[*] Вид для осцилограми top_echo
+[dumpfile] "build/tb_uart_top.vcd"
+[timestart] 0
+[size] 1280 400
+[pos] 0 0
+*-25.269692 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_expanded] 0
+[signals_width] 190
+@28
+tb_uart_top.clk
+tb_uart_top.rxd
+@2022
+^1 sim/waves/uart_state.filter
++{rx_state} tb_uart_top.dut.u_rx.state[2:0]
+@28
++{rx_valid} tb_uart_top.dut.rx_valid
+@22
++{led} tb_uart_top.led[7:0]
+@28
++{echo_pending} tb_uart_top.dut.echo_pending
++{tx_start} tb_uart_top.dut.tx_start
+@2022
+^1 sim/waves/uart_state.filter
++{tx_state} tb_uart_top.dut.u_tx.state[2:0]
+@28
+tb_uart_top.txd

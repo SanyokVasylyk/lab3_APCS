@@ -1,0 +1,19 @@
+[*] Вид для осцилограми rx_parity
+[dumpfile] "build/tb_uart.vcd"
+[timestart] 27525000000
+[size] 1280 320
+[pos] 0 0
+*-25.993174 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_expanded] 0
+[signals_width] 190
+@28
++{rxd (8E1)} tb_uart.ext_even
+@2022
+^1 sim/waves/uart_state.filter
++{state} tb_uart.rx_even.state[2:0]
+@28
++{parity_ok} tb_uart.rx_even.parity_ok
++{parity_err} tb_uart.perr_e
++{rx_valid} tb_uart.valid_e
+@22
++{rx_data} tb_uart.data_e[7:0]
