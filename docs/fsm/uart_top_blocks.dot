@@ -1,0 +1,42 @@
+// Структурна схема верхнього модуля uart_top (режим "луна")
+digraph uart_top {
+    graph [rankdir=TB, dpi=200, fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.35, pad=0.1, compound=true];
+    node  [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333", fontname="DejaVu Sans", fontsize=10];
+    edge  [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+
+    rxd_pin [label="rxd (B10)\nдані від ПК", shape=cds, fillcolor="#fff4ce"];
+    clk_pin [label="clk 12 МГц (J3)\nна всі блоки", shape=cds, fillcolor="#fff4ce"];
+    txd_pin [label="txd (B12)\nдані до ПК", shape=cds, fillcolor="#fff4ce"];
+    led_pin [label="led[7:0]\nD2–D9", shape=cds, fillcolor="#fff4ce"];
+
+    subgraph cluster_rx {
+        label="uart_rx"; labeljust=l; style="rounded,filled"; fillcolor="#e6f4ea"; color="#1e6b35";
+        sync  [label="синхронізатор (2 тригери)\n+ детектор спаду"];
+        rxdiv [label="uart_baud_gen ÷13\n8 відліків на біт"];
+        rxfsm [label="FSM приймача,\nвибір 2 з 3, регістр зсуву"];
+    }
+    echo [label="логіка «луни»\necho_data, echo_pending, led", fillcolor="#f3e8fd"];
+    por  [label="скидання після\nувімкнення (por_cnt)", fillcolor="#f3e8fd"];
+    subgraph cluster_tx {
+        label="uart_tx"; labeljust=l; style="rounded,filled"; fillcolor="#e8f0fe"; color="#1f4e99";
+        txfsm [label="FSM передавача,\nрегістр зсуву"];
+        txdiv [label="uart_baud_gen ÷104\n1 імпульс на біт"];
+    }
+    outg [label="rst OR tx_line", shape=box];
+
+    rxd_pin -> sync;
+    sync    -> rxdiv [label=" restart"];
+    sync    -> rxfsm [label=" rxd_sync"];
+    rxdiv   -> rxfsm [label=" os_tick"];
+    rxfsm   -> echo  [label=" rx_data, rx_valid"];
+    echo    -> led_pin;
+    echo    -> txfsm [label=" tx_start, echo_data"];
+    txfsm   -> echo  [label=" tx_busy", constraint=false];
+    txfsm   -> txdiv [label=" restart"];
+    txdiv   -> txfsm [label=" bit_tick"];
+    txfsm   -> outg  [label=" tx_line"];
+    por     -> outg  [label=" rst (на всі блоки)"];
+    outg    -> txd_pin;
+    { rank=same; rxd_pin; clk_pin }
+    { rank=same; echo; por }
+}
