@@ -1,0 +1,25 @@
+[*] Вид для осцилограми tx_bit
+[dumpfile] "build/tb_uart.vcd"
+[timestart] 700000
+[size] 1280 350
+[pos] 0 0
+*-20.784533 9958413 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_expanded] 0
+[signals_width] 190
+@28
+tb_uart.clk
+tb_uart.tx_start
+@2022
+^1 sim/waves/uart_state.filter
++{state} tb_uart.dut_tx.state[2:0]
+@24
++{div_cnt} tb_uart.dut_tx.u_bit_timer.cnt[6:0]
+@28
++{bit_tick} tb_uart.dut_tx.bit_tick
+@24
++{bit_idx} tb_uart.dut_tx.bit_idx[2:0]
+@22
++{shreg} tb_uart.dut_tx.shreg[7:0]
+@28
+tb_uart.txd
+tb_uart.tx_busy

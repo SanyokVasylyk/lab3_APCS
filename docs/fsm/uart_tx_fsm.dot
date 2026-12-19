@@ -1,0 +1,24 @@
+// Діаграма станів передавача UART (відповідає rtl/uart_tx.v)
+digraph uart_tx {
+    graph [rankdir=TB, dpi=200, ranksep=0.42, nodesep=0.6, fontname="DejaVu Sans", pad=0.15];
+    node  [shape=box, style="rounded,filled", fillcolor="#e8f0fe", color="#1f4e99",
+           penwidth=1.4, fontname="DejaVu Sans", fontsize=12, width=1.9, height=0.55];
+    edge  [fontname="DejaVu Sans", fontsize=10, color="#333333", arrowsize=0.8];
+
+    rst    [shape=point, width=0.12, fillcolor=black];
+    IDLE   [label="IDLE\ntxd = 1, tx_busy = 0"];
+    START  [label="START\nстартовий біт: txd = 0"];
+    DATA   [label="DATA\ntxd = shreg[0]"];
+    PARITY [label="PARITY\ntxd = біт парності"];
+    STOP   [label="STOP\nстоповий біт: txd = 1"];
+
+    rst    -> IDLE   [label="  rst"];
+    IDLE   -> IDLE   [label="  tx_start = 0"];
+    IDLE   -> START  [label="  tx_start = 1 /\l  shreg ← tx_data, обчислити парність,\l  bit_idx ← 0, перезапуск дільника\l"];
+    START  -> DATA   [label="  bit_tick"];
+    DATA   -> DATA   [label="  bit_tick і bit_idx < 7 /\l  зсув shreg, bit_idx + 1\l"];
+    DATA   -> PARITY [label="  bit_tick, bit_idx = 7\l  і PARITY ≠ 0\l"];
+    DATA   -> STOP   [label="bit_tick, bit_idx = 7 і PARITY = 0   "];
+    PARITY -> STOP   [label="  bit_tick"];
+    STOP   -> IDLE   [label="bit_tick /\ltx_done = 1\l", constraint=false];
+}

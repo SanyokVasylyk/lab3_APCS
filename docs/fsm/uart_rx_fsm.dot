@@ -1,0 +1,25 @@
+// Діаграма станів приймача UART (відповідає rtl/uart_rx.v)
+// Відліки біта нумеруються 1..8 від його початку; рішення - на 5-му.
+digraph uart_rx {
+    graph [rankdir=TB, dpi=200, ranksep=0.45, nodesep=0.6, fontname="DejaVu Sans", pad=0.15];
+    node  [shape=box, style="rounded,filled", fillcolor="#e6f4ea", color="#1e6b35",
+           penwidth=1.4, fontname="DejaVu Sans", fontsize=12, width=2.2, height=0.55];
+    edge  [fontname="DejaVu Sans", fontsize=10, color="#333333", arrowsize=0.8];
+
+    rst    [shape=point, width=0.12, fillcolor=black];
+    IDLE   [label="IDLE\nочікування спаду лінії"];
+    START  [label="START\nперевірка стартового біта"];
+    DATA   [label="DATA\nзбирання 8 біт даних"];
+    PARITY [label="PARITY\nперевірка парності"];
+    STOP   [label="STOP\nперевірка стопового біта"];
+
+    rst    -> IDLE   [label="  rst"];
+    IDLE   -> START  [label="  спад 1 → 0 на rxd_sync /\l  перезапуск дільника відліків,\l  os_cnt ← 0, bit_idx ← 0\l"];
+    START  -> IDLE   [label="відлік 5: maj = 1   \l(хибний старт)\l"];
+    START  -> DATA   [label="  відлік 8 (кінець біта)"];
+    DATA   -> DATA   [label="  відлік 5: shreg ← {maj, shreg[7:1]}\l  відлік 8, bit_idx < 7: bit_idx + 1\l"];
+    DATA   -> PARITY [label="  відлік 8, bit_idx = 7\l  і PARITY ≠ 0\l"];
+    DATA   -> STOP   [label="відлік 8, bit_idx = 7 і PARITY = 0   "];
+    PARITY -> STOP   [label="  відлік 8\l  (на 5-му: перевірка біта)\l"];
+    STOP   -> IDLE   [label="відлік 5 /\lmaj = 1: rx_valid (або parity_err)\lmaj = 0: frame_err\l", constraint=false];
+}

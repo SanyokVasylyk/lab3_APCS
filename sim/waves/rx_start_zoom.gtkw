@@ -1,0 +1,26 @@
+[*] Вид для осцилограми rx_start_zoom
+[dumpfile] "build/tb_uart.vcd"
+[timestart] 383300000
+[size] 1280 430
+[pos] 0 0
+*-20.153767 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_expanded] 0
+[signals_width] 190
+@28
+tb_uart.clk
++{rxd} tb_uart.ext_line
++{rxd_meta} tb_uart.dut_rx.rxd_meta
++{rxd_sync} tb_uart.dut_rx.rxd_sync
++{rxd_prev} tb_uart.dut_rx.rxd_prev
++{restart} tb_uart.dut_rx.restart
+@2022
+^1 sim/waves/uart_state.filter
++{state} tb_uart.dut_rx.state[2:0]
+@22
++{div_cnt} tb_uart.dut_rx.u_sample_timer.cnt[3:0]
+@28
++{os_tick} tb_uart.dut_rx.os_tick
+@24
++{os_cnt} tb_uart.dut_rx.os_cnt[2:0]
+@28
++{decide} tb_uart.dut_rx.decide
